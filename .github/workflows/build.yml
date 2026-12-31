@@ -12,12 +12,12 @@ jobs:
       run:
         working-directory: database-connection-demo
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
       - name: Build (tests require a local MySQL instance)
-        run: ./mvnw -B package -DskipTests
+        run: bash mvnw -B package -DskipTests
